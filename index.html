@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarmiento Automotriz — Desabolladura, Pintura y Mecánica en Santiago</title>
+  <meta name="description" content="Taller de desabolladura, pintura y mecánica integral en Santiago. Más de 20 años de experiencia. Retiro y entrega a domicilio. Llámanos o escríbenos por WhatsApp." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --azul:        #1A56A8;
+      --azul-oscuro: #0F3872;
+      --azul-claro:  #E8F0FC;
+      --azul-medio:  #2D72D9;
+      --blanco:      #FFFFFF;
+      --gris-claro:  #F4F7FB;
+      --gris-texto:  #4A5568;
+      --negro:       #1A202C;
+      --sombra:      0 4px 24px rgba(15,56,114,0.10);
+      --radio:       12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--negro);
+      background: var(--blanco);
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: var(--azul-oscuro);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 120px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .nav-logo {
+      font-size: 1.35rem; font-weight: 800; color: var(--blanco);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: #5DAEFC; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      font-size: 0.92rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #5DAEFC; }
+    .nav-cta {
+      background: #5DAEFC; color: var(--azul-oscuro) !important;
+      padding: 7px 18px; border-radius: 20px;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--blanco) !important; color: var(--azul-oscuro) !important; }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul) 60%, #2D72D9 100%);
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    #inicio::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: rgba(93,174,252,0.12);
+      border-radius: 50%;
+    }
+    #inicio::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 320px; height: 320px;
+      background: rgba(93,174,252,0.08);
+      border-radius: 50%;
+    }
+    .hero-content { max-width: 720px; z-index: 1; text-align: center; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(93,174,252,0.18);
+      border: 1px solid rgba(93,174,252,0.4);
+      color: #5DAEFC;
+      padding: 5px 14px; border-radius: 20px;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900; color: var(--blanco);
+      line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-content h1 span { color: #5DAEFC; }
+    .hero-content p {
+      font-size: 1.12rem; color: rgba(255,255,255,0.82);
+      margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: #5DAEFC; color: var(--azul-oscuro);
+      padding: 14px 30px; border-radius: 30px;
+      font-weight: 800; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(93,174,252,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(93,174,252,0.45); }
+    .btn-secondary {
+      background: transparent; color: var(--blanco);
+      padding: 14px 30px; border-radius: 30px;
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none; border: 2px solid rgba(255,255,255,0.45);
+      transition: background .2s, border-color .2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.7); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap; justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; color: #5DAEFC; }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); font-weight: 500; letter-spacing: 0.3px; }
+
+    /* ── SECCIONES BASE ── */
+    section { padding: 80px 5%; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+      color: var(--azul); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--negro); margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 1.02rem; color: var(--gris-texto);
+      max-width: 560px; margin-bottom: 48px;
+    }
+    .center { text-align: center; }
+    .center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--gris-claro); }
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .servicio-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 32px 28px;
+      box-shadow: var(--sombra);
+      border-top: 4px solid var(--azul);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .servicio-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(15,56,114,0.15); }
+    .servicio-icon {
+      width: 52px; height: 52px; background: var(--azul-claro);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .servicio-icon svg { width: 26px; height: 26px; stroke: var(--azul); fill: none; stroke-width: 1.8; }
+    .servicio-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--negro); }
+    .servicio-card p { font-size: 0.92rem; color: var(--gris-texto); }
+
+    /* ── POR QUÉ ELEGIRNOS ── */
+    #nosotros { background: var(--blanco); }
+    .razones-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px;
+    }
+    .razon {
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .razon-num {
+      min-width: 44px; height: 44px;
+      background: var(--azul);
+      color: var(--blanco); font-weight: 800; font-size: 1.1rem;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .razon h3 { font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
+    .razon p { font-size: 0.9rem; color: var(--gris-texto); }
+
+    /* ── CÓMO FUNCIONA ── */
+    #como-funciona { background: var(--azul-oscuro); }
+    #como-funciona .section-label { color: #5DAEFC; }
+    #como-funciona .section-title { color: var(--blanco); }
+    #como-funciona .section-sub { color: rgba(255,255,255,0.65); }
+    .pasos {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; position: relative;
+    }
+    .paso {
+      text-align: center; padding: 32px 24px;
+      position: relative;
+    }
+    .paso:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -12px; top: 50%; transform: translateY(-50%);
+      font-size: 1.4rem; color: rgba(93,174,252,0.4);
+    }
+    .paso-num {
+      width: 56px; height: 56px; background: rgba(93,174,252,0.15);
+      border: 2px solid rgba(93,174,252,0.4);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.3rem; font-weight: 900; color: #5DAEFC;
+    }
+    .paso h3 { font-size: 0.98rem; font-weight: 700; color: var(--blanco); margin-bottom: 7px; }
+    .paso p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+    /* ── TESTIMONIOS ── */
+    #testimonios { background: var(--gris-claro); }
+    .testimonios-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .testimonio {
+      background: var(--blanco); border-radius: var(--radio);
+      padding: 28px; box-shadow: var(--sombra);
+      border-left: 4px solid var(--azul);
+    }
+    .estrellas { color: #F6C90E; font-size: 1rem; margin-bottom: 12px; }
+    .testimonio p { font-size: 0.94rem; color: var(--gris-texto); font-style: italic; margin-bottom: 18px; }
+    .testimonio-autor { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--azul-claro);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.95rem; color: var(--azul);
+    }
+    .autor-info strong { font-size: 0.9rem; display: block; }
+    .autor-info span { font-size: 0.78rem; color: var(--gris-texto); }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-oscuro) 100%);
+      text-align: center;
+    }
+    #contacto .section-title { color: var(--blanco); }
+    #contacto .section-sub { color: rgba(255,255,255,0.75); margin-left: auto; margin-right: auto; }
+    .contacto-cards {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 40px;
+    }
+    .contacto-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radio);
+      padding: 22px 28px; min-width: 200px;
+      color: var(--blanco);
+    }
+    .contacto-card .icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .contacto-card strong { display: block; font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.6; margin-bottom: 4px; }
+    .contacto-card span { font-size: 1rem; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--azul-oscuro); padding: 32px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    footer .footer-logo { font-size: 1.1rem; font-weight: 800; color: var(--blanco); }
+    footer .footer-logo span { color: #5DAEFC; }
+    footer p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+
+    /* ── WHATSAPP FLOTANTE ── */
+    .whatsapp-btn {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      animation: pulse-wa 2.5s infinite;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,0.55); animation: none; }
+    .whatsapp-btn svg { width: 32px; height: 32px; fill: white; }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.75), 0 0 0 10px rgba(37,211,102,0.08); }
+    }
+    .wa-tooltip {
+      position: fixed; bottom: 36px; right: 100px; z-index: 998;
+      background: var(--negro); color: var(--blanco);
+      font-size: 0.82rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 20px;
+      white-space: nowrap;
+      opacity: 0; transform: translateX(10px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+    .whatsapp-btn:hover ~ .wa-tooltip,
+    .wa-tooltip:hover { opacity: 1; transform: translateX(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 24px; }
+      .paso:not(:last-child)::after { display: none; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio" style="text-decoration:none;display:flex;align-items:center;">
+      <svg viewBox="0 0 560 200" height="108" xmlns="http://www.w3.org/2000/svg">
+        <text x="40" y="95" font-family="Arial Black, sans-serif" font-size="62" font-weight="900" fill="#FFFFFF" letter-spacing="1">SARMIENTO</text>
+        <rect x="40" y="105" width="480" height="3" fill="#C8A84B" rx="1"/>
+        <text x="43" y="145" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#5DAEFC" letter-spacing="11">AUTOMOTRIZ</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#testimonios">Clientes</a></li>
+      <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="hero-content">
+      <div class="hero-badge">✦ Franklin 605, Santiago — Más de 20 años de experiencia</div>
+      <h1>Tu auto como nuevo.<br><span>Sin que tengas que<br>mover un dedo.</span></h1>
+      <p>Desabolladura, pintura y mecánica integral en Santiago. Retiramos tu auto donde estés y te lo devolvemos impecable.</p>
+      <div class="hero-btns">
+        <a href="#servicios" class="btn-secondary">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">+20</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3 en 1</div>
+          <div class="stat-label">Desabolladura · Pintura · Mecánica</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="center">
+      <div class="section-label">Nuestros servicios</div>
+      <h2 class="section-title">Todo lo que tu auto necesita,<br>en un solo lugar</h2>
+      <p class="section-sub">No necesitas ir a talleres distintos. Nosotros nos encargamos de todo.</p>
+    </div>
+    <div class="servicios-grid">
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 7H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <h3>Desabolladura</h3>
+        <p>Reparamos golpes, abolladuras y daños estructurales de carrocería con técnicas profesionales y acabado perfecto.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Pintura Automotriz</h3>
+        <p>Pintura completa o por zona, igualación de color exacta. Dejamos tu auto como recién salido de la fábrica.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3-3a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0l-3 3z"/><path d="M13 11L4 20"/><path d="M11 11l-1.5 1.5"/></svg>
+        </div>
+        <h3>Mecánica Integral</h3>
+        <p>Revisión completa, diagnóstico, motor, frenos, suspensión, transmisión y todo lo que tu vehículo necesite.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Retiro y Entrega a Domicilio</h3>
+        <p>Vamos a buscar tu auto donde estés en Santiago y te lo devolvemos listo. Sin que pierdas tiempo.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3>Presupuesto Gratuito</h3>
+        <p>Antes de cualquier reparación te explicamos qué tiene el auto, cuánto cuesta y cuánto demora. Sin sorpresas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section id="nosotros">
+    <div class="section-label">¿Por qué Sarmiento?</div>
+    <h2 class="section-title">Lo que nos hace diferentes</h2>
+    <p class="section-sub">20 años atendiendo a familias y empresas de Santiago a puro boca a boca. Eso no se construye con publicidad, se construye con resultados.</p>
+    <div class="razones-grid">
+      <div class="razon">
+        <div class="razon-num">1</div>
+        <div>
+          <h3>Más de 20 años de experiencia</h3>
+          <p>No somos un taller nuevo. Conocemos cada tipo de vehículo, cada marca y cada problema porque los hemos visto todos.</p>
+        </div>
+      </div>
+      <div class="razon">
+        <div class="razon-num">2</div>
+        <div>
+          <h3>Retiro y entrega a domicilio</h3>
+          <p>Somos uno de los pocos talleres en Santiago que va a buscar tu auto a tu casa u oficina. Tu tiempo vale.</p>
+        </div>
+      </div>
+      <div class="razon">
+        <div class="razon-num">3</div>
+        <div>
+          <h3>Rapidez con calidad</h3>
+          <p>Entendemos que estar sin auto afecta tu vida. Trabajamos rápido sin sacrificar el resultado final.</p>
+        </div>
+      </div>
+      <div class="razon">
+        <div class="razon-num">4</div>
+        <div>
+          <h3>Trato personalizado</h3>
+          <p>No eres un número de orden. Te explicamos todo lo que le hacemos a tu auto con honestidad y claridad.</p>
+        </div>
+      </div>
+      <div class="razon">
+        <div class="razon-num">5</div>
+        <div>
+          <h3>Todo en un solo taller</h3>
+          <p>Desabolladura, pintura y mecánica bajo el mismo techo. Sin derivarte a otro lado ni hacerte perder tiempo.</p>
+        </div>
+      </div>
+      <div class="razon">
+        <div class="razon-num">6</div>
+        <div>
+          <h3>Sin sorpresas en el precio</h3>
+          <p>Te damos un presupuesto claro antes de empezar. Lo que acordamos es lo que pagas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="center">
+      <div class="section-label">El proceso</div>
+      <h2 class="section-title">Así de simple funciona</h2>
+      <p class="section-sub">Desde que nos escribes hasta que te devolvemos el auto, nos encargamos de todo.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <h3>Nos escribes</h3>
+        <p>Por WhatsApp o llamada. Cuéntanos qué le pasó a tu auto.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <h3>Coordinamos el retiro</h3>
+        <p>Acordamos el día y hora. Vamos a buscarlo donde estés.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <h3>Diagnóstico y presupuesto</h3>
+        <p>Te enviamos el detalle del trabajo y el costo antes de empezar.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <h3>Reparamos</h3>
+        <p>Trabajamos con rapidez y te mantenemos informado del avance.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">5</div>
+        <h3>Te lo entregamos</h3>
+        <p>Devolvemos tu auto a domicilio, como nuevo y en el plazo acordado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="center">
+      <div class="section-label">Lo que dicen nuestros clientes</div>
+      <h2 class="section-title">20 años de confianza</h2>
+      <p class="section-sub">Nuestros mejores vendedores siempre fueron nuestros propios clientes.</p>
+    </div>
+    <div class="testimonios-grid">
+      <div class="testimonio">
+        <div class="estrellas">★★★★★</div>
+        <p>"Me vinieron a buscar el auto a la oficina y me lo devolvieron al día siguiente impecable. El golpe desapareció completamente. No voy a ir a otro taller."</p>
+        <div class="testimonio-autor">
+          <div class="avatar">MG</div>
+          <div class="autor-info">
+            <strong>Marcela González</strong>
+            <span>Cliente desde 2018</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio">
+        <div class="estrellas">★★★★★</div>
+        <p>"Llevé el auto con un problema de motor que otros talleres no pudieron resolver. En Sarmiento Automotriz lo diagnosticaron en el día y lo tuve listo en 48 horas."</p>
+        <div class="testimonio-autor">
+          <div class="avatar">CP</div>
+          <div class="autor-info">
+            <strong>Carlos Pérez</strong>
+            <span>Cliente desde 2015</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio">
+        <div class="estrellas">★★★★★</div>
+        <p>"El servicio de retiro es una maravilla. Soy mamá y no tenía cómo llevar el auto al taller. Ellos resolvieron todo. Precio justo y trabajo excelente."</p>
+        <div class="testimonio-autor">
+          <div class="avatar">AR</div>
+          <div class="autor-info">
+            <strong>Andrea Rojas</strong>
+            <span>Cliente desde 2020</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-label" style="color:#5DAEFC;">Contacto</div>
+    <h2 class="section-title">¿Listo para dejar tu auto como nuevo?</h2>
+    <p class="section-sub">Escríbenos por WhatsApp y coordinamos el retiro hoy mismo. Sin filas, sin demoras.</p>
+    <div class="contacto-cards">
+      <div class="contacto-card">
+        <div class="icon">📍</div>
+        <strong>Dirección</strong>
+        <span>Franklin 605, Santiago</span>
+      </div>
+      <div class="contacto-card">
+        <div class="icon">🕐</div>
+        <strong>Horario</strong>
+        <span>Lun–Vie 8:00–19:00<br>Sáb 9:00–14:00</span>
+      </div>
+      <div class="contacto-card">
+        <div class="icon">📱</div>
+        <strong>WhatsApp</strong>
+        <span>+56 9 9139 0267</span>
+      </div>
+    </div>
+    <a href="https://wa.me/56991390267?text=Hola,%20quiero%20cotizar%20un%20trabajo%20para%20mi%20auto" class="btn-primary" target="_blank" style="display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      Escribir por WhatsApp ahora
+    </a>
+    <a href="https://tallerpro-nine.vercel.app/solicitar-presupuesto" class="btn-secondary" target="_blank" style="display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;margin-top:16px;border-color:rgba(255,255,255,0.5);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Solicitar presupuesto online
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <svg viewBox="0 0 560 200" height="44" xmlns="http://www.w3.org/2000/svg">
+      <text x="40" y="95" font-family="Arial Black, sans-serif" font-size="62" font-weight="900" fill="#FFFFFF" letter-spacing="1">SARMIENTO</text>
+      <rect x="40" y="105" width="480" height="3" fill="#C8A84B" rx="1"/>
+      <text x="43" y="145" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#5DAEFC" letter-spacing="11">AUTOMOTRIZ</text>
+    </svg>
+    <p>© 2026 Sarmiento Automotriz — Franklin 605, Santiago, Chile</p>
+    <p style="color:rgba(255,255,255,0.3);font-size:0.78rem;">Diseñado con orgullo en Santiago</p>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/56991390267?text=Hola,%20quiero%20cotizar%20un%20trabajo%20para%20mi%20auto" class="whatsapp-btn" target="_blank" title="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+  <div class="wa-tooltip">¡Escríbenos ahora!</div>
+
+  <script>
+    // Nav activo al hacer scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 80) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? '#5DAEFC' : '';
+      });
+      // Nav shadow al hacer scroll
+      document.querySelector('nav').style.boxShadow =
+        window.scrollY > 10 ? '0 4px 20px rgba(0,0,0,0.25)' : '0 2px 12px rgba(0,0,0,0.18)';
+    });
+  </script>
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                              
