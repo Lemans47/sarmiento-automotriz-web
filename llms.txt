@@ -1,0 +1,30 @@
+# Sarmiento Automotriz
+
+> Taller de desabolladura, pintura y mecánica integral en Santiago, Chile, con más de 20 años de experiencia. Retiramos y entregamos el auto a domicilio en Santiago. Presupuesto gratuito antes de cualquier reparación.
+
+- Dirección: Franklin 605, Santiago, Región Metropolitana, Chile
+- Horario: lunes a viernes de 8:00 a 19:00; sábado de 9:00 a 14:00
+- WhatsApp y teléfono: +56 9 9139 0267
+- Sitio web: https://sarmiento-automotriz-web.vercel.app/
+
+## Servicios
+
+- Desabolladura: reparación de golpes, abolladuras y daños estructurales de carrocería.
+- Pintura automotriz: pintura completa o por zona, con igualación exacta del color.
+- Mecánica integral: revisión, diagnóstico, motor, frenos, suspensión y transmisión.
+- Retiro y entrega a domicilio: buscamos el auto en la casa u oficina del cliente en Santiago y lo devolvemos listo.
+- Presupuesto gratuito: antes de reparar explicamos qué tiene el auto, cuánto cuesta y cuánto demora.
+
+## Cómo funciona
+
+1. El cliente escribe por WhatsApp o llama y cuenta qué le pasó al auto.
+2. Coordinamos día y hora para retirar el auto.
+3. Enviamos el diagnóstico y el presupuesto antes de empezar.
+4. Reparamos e informamos el avance.
+5. Devolvemos el auto a domicilio en el plazo acordado.
+
+## Contacto
+
+- [Escribir por WhatsApp](https://wa.me/56991390267): la forma más rápida de cotizar y coordinar el retiro.
+- [Solicitar presupuesto online](https://tallerprosarmientoautomotriz.vercel.app/solicitar-presupuesto): formulario para pedir una cotización.
+- [Ver el taller y sus reseñas en Google](https://www.google.com/maps/search/?api=1&query=Sarmiento%20Automotriz%20Franklin%20605%20Santiago)
